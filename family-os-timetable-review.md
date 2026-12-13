@@ -17,6 +17,7 @@ Subject: `[FamilyOS] Sat 12 Dec — Tyres, hair, and a calm Saturday` (format un
 | 7 | Places nearby | Removed. |
 | 8 | Something to watch | Removed. |
 | 9 | Sign-off | None. |
+| - | Christmas presents block | Removed (it appeared in the Tue 8 Dec email). Do not add it back. |
 
 ## 2. Current timetable (replaces the June 2026 tables)
 
