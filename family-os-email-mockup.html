@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Family OS evening email: HTML mock-up</title>
+<meta name="claude:search" content="A mock-up of a daily family planning email as it would look in an inbox. One narrow column with a header, a before-tomorrow checklist, a card for each family member, and a short week-ahead list. Uses sample data and supports light and dark themes.">
+<style>
+body{margin:0;background:#e9edeb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#16211c}
+.bar{max-width:640px;margin:0 auto;padding:14px 16px 0;font-size:12.5px;color:#58675f}
+.bar b{color:#16211c}
+.meta{max-width:640px;margin:10px auto 0;padding:0 16px;font-size:13px;color:#58675f;line-height:1.6}
+.meta span{display:inline-block;min-width:56px;color:#8a988f}
+.meta .subj{color:#16211c;font-weight:600;font-size:14px}.meta .subj span{font-weight:400;font-size:13px}
+.mail{max-width:600px;margin:14px auto 40px;background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.head{background:#0f6e56;color:#fff;padding:22px 24px 20px}
+.head .date{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.head h1{margin:6px 0 0;font-size:22px;line-height:1.25;font-weight:650}
+.body{padding:8px 24px 22px}
+.lead{font-size:16px;line-height:1.55;margin:18px 0 12px}
+.wx{display:flex;gap:10px;align-items:flex-start;background:#eef4f1;border-radius:10px;padding:11px 13px;font-size:14.5px;line-height:1.45;color:#2b3a33}
+.wx .n{color:#657872;white-space:nowrap}
+h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#0f6e56;margin:26px 0 10px;font-weight:700}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #edf0ee;font-size:15px;line-height:1.4}
+.chk li:last-child{border-bottom:0}
+.box{flex:0 0 18px;height:18px;border:2px solid #9bb0a7;border-radius:5px;margin-top:1px}
+.who{font-weight:650}
+.card{border:1px solid #e1e7e4;border-radius:12px;padding:13px 15px;margin:0 0 10px}
+.card h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.row{display:flex;gap:12px;font-size:14.5px;line-height:1.4;padding:4px 0}
+.t{flex:0 0 98px;white-space:nowrap;color:#657872;font-variant-numeric:tabular-nums}
+.act{display:inline-block;font-size:10.5px;letter-spacing:.06em;font-weight:700;color:#a8402b;background:#f8e6e0;border-radius:99px;padding:1px 8px;margin-right:6px;vertical-align:1px}
+.free{border:1px dashed #cfd9d4;border-radius:12px;padding:11px 15px;font-size:14.5px;color:#4b5c54;margin:0 0 10px}
+.wk{font-size:14.5px;line-height:1.45}
+.wk .row{padding:6px 0;border-bottom:1px solid #edf0ee}
+.wk .row:last-child{border-bottom:0}
+.foot{padding:14px 24px 20px;font-size:12px;color:#8a988f;border-top:1px solid #edf0ee}
+.sample{font-size:11px;color:#8a988f}
+@media(prefers-color-scheme:dark){
+body{background:#0b100e;color:#e7ece9}
+.bar,.meta{color:#93a29b}.bar b,.meta .subj{color:#e7ece9}
+.mail{background:#161d1a}
+.head{background:#0f5a47}
+.wx{background:#1b2a24;color:#c3ccc7}.wx .n{color:#93a29b}
+h2{color:#6ee7c4}
+.chk li{border-color:rgba(255,255,255,.08)}
+.box{border-color:#5f766c}
+.card{border-color:rgba(255,255,255,.1)}
+.t{color:#93a29b}
+.act{color:#e0785c;background:rgba(224,120,92,.15)}
+.free{border-color:rgba(255,255,255,.14);color:#c3ccc7}
+.wk .row{border-color:rgba(255,255,255,.08)}
+.foot{border-color:rgba(255,255,255,.08)}
+}
+@media(max-width:480px){.body{padding:6px 16px 18px}.head{padding:18px 16px}.t{flex-basis:92px}.foot{padding:12px 16px 18px}.mail{margin-left:8px;margin-right:8px}}
+</style>
+</head>
+<body>
+<div class="bar"><b>Mock-up.</b> Sample data for Tue 15 Dec (sent Mon 14 Dec, 21:00). Timetable details are from the review; weather and week-ahead items are placeholders.</div>
+<div class="meta">
+<div><span>From</span>Jakub</div>
+<div><span>To</span>Jakub, Marta</div>
+<div class="subj"><span>Subject</span>[FamilyOS] Tue 15 Dec — Bins out tonight, DT day, climbing pickup</div>
+</div>
+
+<div class="mail">
+<div class="head">
+<div class="date">Tue 15 Dec</div>
+<h1>Bins out tonight, DT day, climbing pickup</h1>
+</div>
+<div class="body">
+
+<p class="lead">Evening both — tomorrow is steady: DT day for Hugo, drama club after school, and Alex's climbing training in the evening while Marta is away with the NHS. A couple of small jobs tonight and you're set.</p>
+<div class="wx"><div>☁️</div><div><b>Dry but cool — a warm layer for the cycle to school.</b> <span class="n">2–9°C · 15% rain <span class="sample">(sample)</span></span></div></div>
+
+<h2>Before tomorrow</h2>
+<ul class="chk">
+<li><span class="box"></span><span><span class="who">Jakub:</span> bins out — Blue Lid, Food Caddy, Garden Waste</span></li>
+<li><span class="box"></span><span><span class="who">Marta:</span> plug the car in (NHS away tomorrow)</span></li>
+<li><span class="box"></span><span><span class="who">Hugo:</span> phone on charge (cycling to school)</span></li>
+</ul>
+
+<h2>Tomorrow</h2>
+
+<div class="card">
+<h3><span class="dot" style="background:#2f7fd1"></span>Jakub</h3>
+<div class="row"><div class="t">08:00–16:00</div><div>WFH</div></div>
+<div class="row"><div class="t">18:00</div><div>Drop Alex at IndiRock</div></div>
+</div>
+
+<div class="card">
+<h3><span class="dot" style="background:#d1572f"></span>Marta</h3>
+<div class="row"><div class="t">All day</div><div>NHS away (Maldon/Chelmsford)</div></div>
+<div class="row"><div class="t">19:00</div><div>Collect Alex from IndiRock</div></div>
+<div class="row"><div class="t"></div><div><span class="act">ACTION</span>Send Jakub the ferry confirmation and Germany accommodation</div></div>
+</div>
+
+<div class="card">
+<h3><span class="dot" style="background:#c9a21f"></span>Alex</h3>
+<div class="row"><div class="t">18:00–19:00</div><div>Climbing training, IndiRock</div></div>
+</div>
+
+<div class="card">
+<h3><span class="dot" style="background:#2f9e75"></span>Hugo</h3>
+<div class="row"><div class="t">All day</div><div>Year 6 DT Day (Anderson Shelters) — nothing to take in</div></div>
+<div class="row"><div class="t">to 16:15</div><div>Drama club, then home on his own</div></div>
+</div>
+
+<h2>Week ahead <span class="sample" style="text-transform:none;letter-spacing:0">(sample)</span></h2>
+<div class="wk">
+<div class="row"><div class="t">Fri 18</div><div><span class="act">ACTION</span>Delivery cut-off for Christmas orders — check they're placed</div></div>
+</div>
+
+</div>
+<div class="foot">Family OS</div>
+</div>
+</body>
+</html>
