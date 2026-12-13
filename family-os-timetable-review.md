@@ -32,7 +32,7 @@ Subject: `[FamilyOS] Sat 12 Dec — Tyres, hair, and a calm Saturday` (format un
 | Sun | | Free | |
 
 Phone-charge reminder: on Mon, Tue, Wed, Thu evenings (night before any day he cycles).
-Not yet re-checked: Wed 18:00 online Book Club; lunchbox rule.
+Lunch: packed lunch every school day except bought-lunch days (this week: packed Mon–Wed, bought Thu 17 and Fri 18 Dec). Not yet re-checked: Wed 18:00 online Book Club.
 
 ### Alex (Year 10)
 | Day | School | After school | Who |
@@ -84,7 +84,8 @@ Not yet re-checked: Wed 18:00 online Book Club; lunchbox rule.
 7. Writer: use "tomorrow", never "today", for the planned day.
 8. Apply the section structure in part 1.
 9. Add a "table last updated" date; add a one-line warning when it is over 6 weeks old.
-10. Test: regenerate Mon 14 and Tue 15 Dec and send to Jakub only.
+10. Hugo's card shows a "Lunch" line every school day ("Packed lunch" or "School-bought, no box"). Before tomorrow lists "Hugo: pack lunchbox" only on packed days. Detect bought days from Family calendar events titled "Hugo – paid school lunch" or "Hugo – school dinner (bought lunch)" (match "lunch" or "dinner"); the old "School Lunch - Summer Menu" title no longer applies.
+11. Test: regenerate Mon 14 and Tue 15 Dec and send to Jakub only.
 
 ## 5. Still open
 
