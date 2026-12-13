@@ -17,46 +17,47 @@ def act_chip():
     return f'<b style="color:{ACT_FG};letter-spacing:.04em">ACTION</b>&nbsp;&mdash;&nbsp;'
 
 def h2(text):
-    return (f'<div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;'
-            f'color:{GREEN};margin:26px 0 10px">{e(text)}</div>')
+    return (f'<h3 style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:{GREEN};'
+            f'margin:22px 0 6px">{e(text)}</h3>')
+
+def li(inner):
+    return f'<li style="margin:0 0 6px">{inner}</li>'
 
 def render_html(d):
+    """Only basic elements (p, h2, h3, ul/li, b, span): these survive Spark, Gmail and Apple Mail editors."""
     o = []
-    # full-width, flat layout: minimal padding, no nested boxes, no fixed columns
-    o.append(f'<div style="max-width:600px;margin:0 auto;font-family:{FONT};color:{INK};word-wrap:break-word;overflow-wrap:break-word">')
-    o.append(f'<div style="border-bottom:3px solid {GREEN};padding:16px 16px 12px">'
-             f'<div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:{GREEN};font-weight:700">{e(d["date"])}</div>'
-             f'<div style="font-size:21px;line-height:1.25;font-weight:700;margin-top:4px;color:{INK}">{e(d["headline"])}</div></div>')
-    o.append('<div style="padding:4px 16px 20px">')
+    o.append(f'<p style="margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:{GREEN}"><b>{e(d["date"])}</b></p>')
+    o.append(f'<h2 style="margin:2px 0 10px;font-size:21px;line-height:1.25;color:{INK}">{e(d["headline"])}</h2>')
     if d.get("banner"):
-        o.append(f'<div style="border-left:4px solid #e0b100;color:#6b4f00;padding:4px 10px;margin-top:12px;font-size:13px">{e(d["banner"])}</div>')
-    o.append(f'<p style="font-size:16px;line-height:1.5;margin:14px 0 10px">{e(d["lead"])}</p>')
+        o.append(f'<p style="margin:0 0 10px;font-size:13px;color:#8a6d00"><i>{e(d["banner"])}</i></p>')
+    o.append(f'<p style="margin:0 0 10px;font-size:16px;line-height:1.5">{e(d["lead"])}</p>')
     w = d.get("weather")
     if w:
         samp = ' (sample)' if w.get("sample") else ''
-        o.append(f'<p style="font-size:15px;line-height:1.45;margin:0;color:{SOFT}"><b>{e(w["advice"])}</b> <span style="color:{MUTED}">{e(w["numbers"])}{samp}</span></p>')
+        o.append(f'<p style="margin:0 0 4px;font-size:15px;line-height:1.45"><b>{e(w["advice"])}</b> <span style="color:{MUTED}">{e(w["numbers"])}{samp}</span></p>')
     if d.get("before"):
         o.append(h2("Before tomorrow"))
-        for b in d["before"]:
-            o.append(f'<div style="font-size:15px;line-height:1.45;margin:0 0 8px">&#9744;&nbsp; <b>{e(b["who"])}:</b> {e(b["text"])}</div>')
+        o.append('<ul style="list-style:none;margin:0;padding:0">' + "".join(
+            li(f'&#9744; <b>{e(b["who"])}:</b> {e(b["text"])}') for b in d["before"]) + '</ul>')
     o.append(h2("Tomorrow"))
     for p in d["people"]:
-        o.append(f'<div style="border-left:4px solid {p["color"]};padding-left:10px;margin:0 0 16px">'
-                 f'<div style="font-size:16px;font-weight:700;margin-bottom:3px">{e(p["name"])}</div>')
+        o.append(f'<p style="margin:12px 0 3px;font-size:16px"><span style="color:{p["color"]}">&#9679;</span> <b>{e(p["name"])}</b></p>')
+        rows = []
         for r in p["rows"]:
             chip = act_chip() if r.get("action") else ""
-            t = f'<b style="color:{MUTED};font-weight:600">{e(r["t"].replace("–", " – "))}</b>&nbsp; ' if r.get("t") else ""
-            o.append(f'<div style="font-size:15px;line-height:1.45;margin:0 0 4px">{t}{chip}{e(r["text"])}</div>')
-        o.append('</div>')
+            t = f'<b style="color:{MUTED}">{e(r["t"].replace("–", " – "))}</b> ' if r.get("t") else ""
+            rows.append(li(f'{t}{chip}{e(r["text"])}'))
+        o.append('<ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.45">' + "".join(rows) + '</ul>')
     if d.get("free"):
-        o.append(f'<p style="font-size:15px;color:{SOFT};margin:0 0 14px">{e(d["free"])}</p>')
+        o.append(f'<p style="margin:12px 0 0;font-size:15px">{e(d["free"])}</p>')
     if d.get("week"):
         o.append(h2("Week ahead"))
+        rows = []
         for k in d["week"]:
             chip = act_chip() if k.get("action") else ""
-            o.append(f'<div style="font-size:15px;line-height:1.45;margin:0 0 8px"><b style="color:{MUTED};font-weight:600">{e(k["d"])}</b>&nbsp; {chip}{e(k["text"])}</div>')
-    o.append('</div>')
-    o.append(f'<div style="padding:10px 16px 16px;font-size:12px;color:#8a988f">Family OS</div></div>')
+            rows.append(li(f'<b style="color:{MUTED}">{e(k["d"])}</b> {chip}{e(k["text"])}'))
+        o.append('<ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.45">' + "".join(rows) + '</ul>')
+    o.append(f'<p style="margin:20px 0 0;font-size:12px;color:#8a988f">Family OS</p>')
     return "".join(o)
 
 def render_text(d):
