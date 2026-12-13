@@ -22,53 +22,41 @@ def h2(text):
 
 def render_html(d):
     o = []
-    o.append(f'<div style="background:#eef1ef;padding:12px 6px;margin:0;word-wrap:break-word;overflow-wrap:break-word"><div style="max-width:600px;margin:0 auto">')
-    o.append(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;background:#ffffff;border-radius:12px;font-family:{FONT};color:{INK}">')
-    # header
-    o.append(f'<tr><td bgcolor="{GREEN}" style="background:{GREEN};color:#ffffff;padding:20px 24px;border-radius:12px 12px 0 0">'
-             f'<div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85">{e(d["date"])}</div>'
-             f'<div style="font-size:21px;line-height:1.25;font-weight:700;margin-top:6px">{e(d["headline"])}</div></td></tr>')
-    o.append('<tr><td style="padding:6px 24px 22px">')
+    # full-width, flat layout: minimal padding, no nested boxes, no fixed columns
+    o.append(f'<div style="max-width:600px;margin:0 auto;font-family:{FONT};color:{INK};word-wrap:break-word;overflow-wrap:break-word">')
+    o.append(f'<div style="background:{GREEN};color:#ffffff;padding:16px 16px 14px">'
+             f'<div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase">{e(d["date"])}</div>'
+             f'<div style="font-size:20px;line-height:1.25;font-weight:700;margin-top:4px">{e(d["headline"])}</div></div>')
+    o.append('<div style="padding:4px 16px 20px">')
     if d.get("banner"):
-        o.append(f'<div style="background:#fff4d6;color:#6b4f00;border-radius:8px;padding:8px 12px;margin-top:16px;font-size:13px">{e(d["banner"])}</div>')
-    o.append(f'<p style="font-size:16px;line-height:1.55;margin:18px 0 12px;color:{INK}">{e(d["lead"])}</p>')
+        o.append(f'<div style="background:#fff4d6;color:#6b4f00;padding:8px 10px;margin-top:12px;font-size:13px">{e(d["banner"])}</div>')
+    o.append(f'<p style="font-size:16px;line-height:1.5;margin:14px 0 10px">{e(d["lead"])}</p>')
     w = d.get("weather")
     if w:
         samp = ' (sample)' if w.get("sample") else ''
-        o.append(f'<div style="background:#eef4f1;border-radius:10px;padding:11px 13px;font-size:14.5px;line-height:1.45;color:{SOFT}">'
-                 f'<b style="color:{INK}">{e(w["advice"])}</b> <span style="color:{MUTED}">{e(w["numbers"])}{samp}</span></div>')
+        o.append(f'<p style="font-size:15px;line-height:1.45;margin:0;color:{SOFT}"><b>{e(w["advice"])}</b> <span style="color:{MUTED}">{e(w["numbers"])}{samp}</span></p>')
     if d.get("before"):
         o.append(h2("Before tomorrow"))
-        o.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">')
-        for i, b in enumerate(d["before"]):
-            bt = "" if i == len(d["before"]) - 1 else "border-bottom:1px solid #edf0ee;"
-            o.append(f'<tr><td width="26" valign="top" style="padding:9px 0;{bt}font-size:17px;line-height:1.3;color:#9bb0a7">&#9744;</td>'
-                     f'<td valign="top" style="padding:9px 0;{bt}font-size:15px;line-height:1.4"><b>{e(b["who"])}:</b> {e(b["text"])}</td></tr>')
-        o.append('</table>')
+        for b in d["before"]:
+            o.append(f'<div style="font-size:15px;line-height:1.45;margin:0 0 8px">&#9744;&nbsp; <b>{e(b["who"])}:</b> {e(b["text"])}</div>')
     o.append(h2("Tomorrow"))
     for p in d["people"]:
-        o.append(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid {LINE};border-radius:12px;margin:0 0 10px"><tr><td style="padding:12px 15px">'
-                 f'<div style="font-size:15px;font-weight:700;margin-bottom:6px"><span style="color:{p["color"]}">&#9679;</span> {e(p["name"])}</div>')
-        o.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">')
+        o.append(f'<div style="border-left:4px solid {p["color"]};padding-left:10px;margin:0 0 16px">'
+                 f'<div style="font-size:16px;font-weight:700;margin-bottom:3px">{e(p["name"])}</div>')
         for r in p["rows"]:
             chip = act_chip() if r.get("action") else ""
-            o.append(f'<tr><td width="96" valign="top" style="width:96px;padding:3px 8px 3px 0;font-size:14.5px;line-height:1.4;color:{MUTED};">{e(r.get("t",""))}</td>'
-                     f'<td valign="top" style="padding:3px 0;font-size:14.5px;line-height:1.4">{chip}{e(r["text"])}</td></tr>')
-        o.append('</table></td></tr></table>')
+            t = f'<b style="color:{MUTED};font-weight:600">{e(r["t"])}</b>&nbsp; ' if r.get("t") else ""
+            o.append(f'<div style="font-size:15px;line-height:1.45;margin:0 0 4px">{t}{chip}{e(r["text"])}</div>')
+        o.append('</div>')
     if d.get("free"):
-        o.append(f'<div style="border:1px dashed #cfd9d4;border-radius:12px;padding:11px 15px;font-size:14.5px;color:{SOFT};margin:0 0 10px">{e(d["free"])}</div>')
+        o.append(f'<p style="font-size:15px;color:{SOFT};margin:0 0 14px">{e(d["free"])}</p>')
     if d.get("week"):
         o.append(h2("Week ahead"))
-        o.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">')
-        for i, k in enumerate(d["week"]):
-            bt = "" if i == len(d["week"]) - 1 else "border-bottom:1px solid #edf0ee;"
+        for k in d["week"]:
             chip = act_chip() if k.get("action") else ""
-            o.append(f'<tr><td width="96" valign="top" style="width:96px;padding:7px 8px 7px 0;{bt}font-size:14.5px;color:{MUTED};">{e(k["d"])}</td>'
-                     f'<td valign="top" style="padding:7px 0;{bt}font-size:14.5px;line-height:1.45">{chip}{e(k["text"])}</td></tr>')
-        o.append('</table>')
-    o.append('</td></tr>')
-    o.append(f'<tr><td style="padding:12px 24px 18px;border-top:1px solid #edf0ee;font-size:12px;color:#8a988f">Family OS</td></tr>')
-    o.append('</table></div></div>')
+            o.append(f'<div style="font-size:15px;line-height:1.45;margin:0 0 8px"><b style="color:{MUTED};font-weight:600">{e(k["d"])}</b>&nbsp; {chip}{e(k["text"])}</div>')
+    o.append('</div>')
+    o.append(f'<div style="padding:10px 16px 16px;font-size:12px;color:#8a988f">Family OS</div></div>')
     return "".join(o)
 
 def render_text(d):
