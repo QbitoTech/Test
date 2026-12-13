@@ -13,8 +13,8 @@ FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-
 e = html.escape
 
 def act_chip():
-    return (f'<span style="display:inline-block;font-size:10px;letter-spacing:.06em;font-weight:700;'
-            f'color:{ACT_FG};background:{ACT_BG};border-radius:10px;padding:1px 7px;margin-right:6px">ACTION</span>')
+    # plain bold text, no background or inline-block, so it survives clients that strip styling
+    return f'<b style="color:{ACT_FG};letter-spacing:.04em">ACTION</b>&nbsp;&mdash;&nbsp;'
 
 def h2(text):
     return (f'<div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;'
