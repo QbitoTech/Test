@@ -24,12 +24,12 @@ def render_html(d):
     o = []
     # full-width, flat layout: minimal padding, no nested boxes, no fixed columns
     o.append(f'<div style="max-width:600px;margin:0 auto;font-family:{FONT};color:{INK};word-wrap:break-word;overflow-wrap:break-word">')
-    o.append(f'<div style="background:{GREEN};color:#ffffff;padding:16px 16px 14px">'
-             f'<div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase">{e(d["date"])}</div>'
-             f'<div style="font-size:20px;line-height:1.25;font-weight:700;margin-top:4px">{e(d["headline"])}</div></div>')
+    o.append(f'<div style="border-bottom:3px solid {GREEN};padding:16px 16px 12px">'
+             f'<div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:{GREEN};font-weight:700">{e(d["date"])}</div>'
+             f'<div style="font-size:21px;line-height:1.25;font-weight:700;margin-top:4px;color:{INK}">{e(d["headline"])}</div></div>')
     o.append('<div style="padding:4px 16px 20px">')
     if d.get("banner"):
-        o.append(f'<div style="background:#fff4d6;color:#6b4f00;padding:8px 10px;margin-top:12px;font-size:13px">{e(d["banner"])}</div>')
+        o.append(f'<div style="border-left:4px solid #e0b100;color:#6b4f00;padding:4px 10px;margin-top:12px;font-size:13px">{e(d["banner"])}</div>')
     o.append(f'<p style="font-size:16px;line-height:1.5;margin:14px 0 10px">{e(d["lead"])}</p>')
     w = d.get("weather")
     if w:
@@ -45,7 +45,7 @@ def render_html(d):
                  f'<div style="font-size:16px;font-weight:700;margin-bottom:3px">{e(p["name"])}</div>')
         for r in p["rows"]:
             chip = act_chip() if r.get("action") else ""
-            t = f'<b style="color:{MUTED};font-weight:600">{e(r["t"])}</b>&nbsp; ' if r.get("t") else ""
+            t = f'<b style="color:{MUTED};font-weight:600">{e(r["t"].replace("–", " – "))}</b>&nbsp; ' if r.get("t") else ""
             o.append(f'<div style="font-size:15px;line-height:1.45;margin:0 0 4px">{t}{chip}{e(r["text"])}</div>')
         o.append('</div>')
     if d.get("free"):
