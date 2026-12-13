@@ -22,8 +22,8 @@ def h2(text):
 
 def render_html(d):
     o = []
-    o.append(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eef1ef" style="background:#eef1ef"><tr><td align="center" style="padding:16px 8px">')
-    o.append(f'<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background:#ffffff;border-radius:12px;font-family:{FONT};color:{INK}">')
+    o.append(f'<div style="background:#eef1ef;padding:12px 6px;margin:0;word-wrap:break-word;overflow-wrap:break-word"><div style="max-width:600px;margin:0 auto">')
+    o.append(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;background:#ffffff;border-radius:12px;font-family:{FONT};color:{INK}">')
     # header
     o.append(f'<tr><td bgcolor="{GREEN}" style="background:{GREEN};color:#ffffff;padding:20px 24px;border-radius:12px 12px 0 0">'
              f'<div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85">{e(d["date"])}</div>'
@@ -52,7 +52,7 @@ def render_html(d):
         o.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">')
         for r in p["rows"]:
             chip = act_chip() if r.get("action") else ""
-            o.append(f'<tr><td width="92" valign="top" style="padding:3px 8px 3px 0;font-size:14.5px;line-height:1.4;color:{MUTED};white-space:nowrap">{e(r.get("t",""))}</td>'
+            o.append(f'<tr><td width="96" valign="top" style="width:96px;padding:3px 8px 3px 0;font-size:14.5px;line-height:1.4;color:{MUTED};">{e(r.get("t",""))}</td>'
                      f'<td valign="top" style="padding:3px 0;font-size:14.5px;line-height:1.4">{chip}{e(r["text"])}</td></tr>')
         o.append('</table></td></tr></table>')
     if d.get("free"):
@@ -63,12 +63,12 @@ def render_html(d):
         for i, k in enumerate(d["week"]):
             bt = "" if i == len(d["week"]) - 1 else "border-bottom:1px solid #edf0ee;"
             chip = act_chip() if k.get("action") else ""
-            o.append(f'<tr><td width="92" valign="top" style="padding:7px 8px 7px 0;{bt}font-size:14.5px;color:{MUTED};white-space:nowrap">{e(k["d"])}</td>'
+            o.append(f'<tr><td width="96" valign="top" style="width:96px;padding:7px 8px 7px 0;{bt}font-size:14.5px;color:{MUTED};">{e(k["d"])}</td>'
                      f'<td valign="top" style="padding:7px 0;{bt}font-size:14.5px;line-height:1.45">{chip}{e(k["text"])}</td></tr>')
         o.append('</table>')
     o.append('</td></tr>')
     o.append(f'<tr><td style="padding:12px 24px 18px;border-top:1px solid #edf0ee;font-size:12px;color:#8a988f">Family OS</td></tr>')
-    o.append('</table></td></tr></table>')
+    o.append('</table></div></div>')
     return "".join(o)
 
 def render_text(d):
