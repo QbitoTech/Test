@@ -61,6 +61,7 @@ Lunch: packed lunch every school day except bought-lunch days (this week: packed
 - Lunchtime runs a few times a week.
 - Sat Parkrun is no longer a regular slot (read it from the calendar).
 - Mon: collects Hugo 16:15, martial arts run 17:00–18:00. Tue and Thu: drops Alex at IndiRock, no longer climbs.
+- Alex's climbing drop-off: leave 30 min before the start. Tue: leave 17:30 for the 18:00 training. Thu: assume leave 16:30 for the 17:00 session (not yet confirmed). Show the leave time in the email, not the training time.
 
 ## 3. Stale items found in the Tue 1, Tue 8 and Sat 12 Dec emails
 
