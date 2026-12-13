@@ -1,0 +1,115 @@
+{
+  "banner": "TEST DRAFT: new-format preview for Tue 15 Dec, built from the timetable. Not yet cross-checked against tomorrow's calendar.",
+  "date": "Tue 15 Dec",
+  "headline": "Bins out tonight, DT day, climbing pickup",
+  "lead": "Evening both — tomorrow is steady: DT day for Hugo, drama club after school, and Alex's climbing training in the evening while Marta is away with the NHS. A few small jobs tonight and you're set.",
+  "weather": {
+    "advice": "Mild and dry — no coat needed for the cycle to school.",
+    "numbers": "11–13°C · 2% rain",
+    "sample": false
+  },
+  "before": [
+    {
+      "who": "Jakub",
+      "text": "bins out — Blue Lid, Food Caddy, Garden Waste"
+    },
+    {
+      "who": "Marta",
+      "text": "plug the car in (NHS away tomorrow)"
+    },
+    {
+      "who": "Hugo",
+      "text": "pack lunchbox"
+    },
+    {
+      "who": "Hugo",
+      "text": "phone on charge (cycling to school)"
+    },
+    {
+      "who": "Hugo",
+      "text": "recycled items for DT Day in a named plastic bag (last day to take them in)"
+    }
+  ],
+  "people": [
+    {
+      "name": "Jakub",
+      "color": "#2f7fd1",
+      "rows": [
+        {
+          "t": "08:00–16:00",
+          "text": "WFH"
+        },
+        {
+          "t": "17:45",
+          "text": "Drop Alex at IndiRock"
+        }
+      ]
+    },
+    {
+      "name": "Marta",
+      "color": "#d1572f",
+      "rows": [
+        {
+          "t": "All day",
+          "text": "NHS away (Maldon/Chelmsford)"
+        },
+        {
+          "t": "19:00",
+          "text": "Collect Alex from IndiRock"
+        },
+        {
+          "t": "",
+          "text": "Send Jakub the ferry confirmation and Germany accommodation details",
+          "action": true
+        }
+      ]
+    },
+    {
+      "name": "Alex",
+      "color": "#c9a21f",
+      "rows": [
+        {
+          "t": "All day",
+          "text": "Cycles to school"
+        },
+        {
+          "t": "18:00–19:00",
+          "text": "Climbing training, IndiRock"
+        }
+      ]
+    },
+    {
+      "name": "Hugo",
+      "color": "#2f9e75",
+      "rows": [
+        {
+          "t": "All day",
+          "text": "Cycles to school; Year 6 DT Day (Anderson Shelters)"
+        },
+        {
+          "t": "Lunch",
+          "text": "Packed lunch"
+        },
+        {
+          "t": "to 16:15",
+          "text": "Drama club, then home on his own"
+        }
+      ]
+    }
+  ],
+  "week": [
+    {
+      "d": "Wed 16",
+      "text": "Christmas Jumper Day at Fairways Primary — get Hugo's jumper ready"
+    },
+    {
+      "d": "Thu 17–Fri 18",
+      "text": "Hugo has paid school lunch, no lunchbox"
+    },
+    {
+      "d": "Sat 19",
+      "text": "LeShuttle from Folkestone (booking 30768857), staying at Heimatblick Fulda; Hugo's Year 6 residential £50 deposit is still outstanding",
+      "action": true
+    }
+  ]
+}
