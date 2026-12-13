@@ -94,3 +94,12 @@ Lunch: packed lunch every school day except bought-lunch days (this week: packed
 - Hugo's Wed Book Club and lunchbox rule.
 - Where the generator and the live context files are.
 - Visual redesign (HTML layout) not yet discussed.
+
+## 6. Email format (confirmed on phone, 13 Dec)
+
+- Template: `email-template/render.py`, data in `email-template/sample-tue-15-dec.json`.
+- Use only basic HTML elements (p, h2, h3, ul/li, b, span). No div layouts, no tables, no backgrounds, no fixed widths: Spark's composer flattened or rewrote those, and drafts lose background styles.
+- Times on one line with the text ("08:00 – 16:00 WFH"). ACTION is plain bold red text.
+- Do not open a real [FamilyOS] draft in Spark's composer before it sends: it can rewrite the layout.
+- Weather: api.open-meteo.com is now allowed in the session environment (lat 51.54, lon 0.65).
+- Tomorrow's email (Tue 15 Dec) is built from fresh calendar data at 19:00 and checked with Jakub before the tagged draft is created.
